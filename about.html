@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Me</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <!-- Off-screen (slide-in) menu -->
+      <div class="off-screen-menu">
+        <ul>
+          <li>
+            <a
+              href="index.html"
+              class="nav-link"
+              data-testid="test-link-profile"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="contact.html"
+              class="nav-link"
+              data-testid="test-link-contact"
+              >Contact</a
+            >
+          </li>
+          <li>
+            <a href="about.html" class="nav-link" data-testid="test-link-about"
+              >About Me</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <!-- Navbar -->
+      <nav data-testid="test-nav">
+        <!-- Hamburger Icon -->
+        <div class="ham-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <!-- Normal Nav Links (for desktop) -->
+        <div class="nav-links">
+          <a
+            href="index.html"
+            class="nav-link"
+            data-testid="test-link-profile"
+            >Home</a
+          >
+          <a href="contact.html" class="nav-link" data-testid="test-link-contact"
+            >Contact</a
+          >
+          <a href="about.html" class="nav-link" data-testid="test-link-about"
+            >About Me</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <main data-testid="test-about-page">
+      <article class="about-section">
+        <h1 class="title">About Me</h1>
+
+        <section class="about-content" data-testid="test-about-bio">
+          <h2>My Bio</h2>
+          <p>
+            Hello! I'm Oluwatobiloba Bamidele-Nelly, a passionate and creative
+            web developer with an eye for design and clean code. My journey
+            started with curiosity about how websites works, now it has become a
+            full-time passion.
+          </p>
+        </section>
+
+        <section class="about-content" data-testid="test-about-goals">
+          <h2>My Goals</h2>
+          <ul>
+            <li>Master advanced frontend development skills</li>
+            <li>Contribute to open-source communities</li>
+            <li>Develop impactful full-stack projects</li>
+          </ul>
+        </section>
+
+        <section class="about-content" data-testid="test-about-confidence">
+          <h2>Areas of Low Confidence</h2>
+          <p>
+            I’m still building confidence in backend development and database
+            design, but I’m committed to learning through continuous practice
+            and real-world projects.
+          </p>
+        </section>
+
+        <section class="about-content" data-testid="test-about-future-note">
+          <h2>Note to Future Self</h2>
+          <p>
+            Keep learning, stay consistent, and never stop experimenting. The
+            small steps you take today will lead to something great tomorrow.
+          </p>
+        </section>
+
+        <section class="about-content" data-testid="test-about-extra">
+          <h2>Extra Thoughts</h2>
+          <p>
+            I believe collaboration is key to success. Working with others has
+            helped me grow both technically and personally. My dream is to
+            create tools that make technology more accessible to everyone.
+          </p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2025 Oluwatobiloba Bamidele-Nelly. All rights reserved.</p>
+    </footer>
+      <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,585 @@
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+  margin: 0;
+}
+
+/* === PROFILE CARD (Home Page Only) === */
+.background {
+  font-size: 14px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  background-color: hsl(30, 38%, 92%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+  padding-top: 80px; /* ensures nav doesn't overlap */
+}
+
+.background article {
+  background-color: #000;
+  width: 800px;
+  height: 700px;
+  display: flex;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Left image box */
+.background .box1 {
+  width: 50%;
+  height: 100%;
+}
+
+.background .box1 figure {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.background .box1 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  vertical-align: middle;
+  transition: all 0.6s ease-in-out;
+}
+
+/* Right content box */
+.background .box2 {
+  color: azure;
+  width: 50%;
+  padding: 10px;
+  height: 100%;
+  align-content: center;
+
+}
+
+/* Name */
+.background .box2 h2 {
+  text-transform: uppercase;
+  font-size: 24px;
+  font-weight: 700;
+  color: #FFD700;
+  margin-bottom: 10px;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  text-align: center;
+  word-wrap: break-word;
+}
+
+/* Bio text */
+.background .box2 p {
+  color: azure;
+  line-height: 1.3;
+  margin-bottom: 10px;
+  text-align: justify;
+  word-wrap: break-word; 
+}
+
+/* Time display */
+.background .time-label {
+  color: #FFD700;
+  font-weight: 600;
+  margin-right: 5px;
+}
+
+.background #current-time {
+  font-family: monospace;
+  color: #FFD700;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Social links */
+.background .social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 15px;
+}
+
+.background .social li {
+  list-style: none;
+  text-align: center;
+}
+
+.background .social a {
+  color: azure;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.background .social i {
+  font-size: 24px;
+  margin-bottom: 5px;
+  transition: color 0.3s ease;
+}
+
+.background .social a:hover,
+.background .social a:hover i {
+  color: #FFD700;
+}
+
+/* Hobbies & dislikes */
+.background .hobbies,
+.background .dislikes {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.background .hobbies h3,
+.background .dislikes h3 {
+  color: #FFD700;
+  font-size: 16px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+  padding-bottom: 4px;
+  text-align: center;
+}
+
+.background .hobbies ul,
+.background .dislikes ul {
+  list-style: none;
+  padding-left: 0;
+  text-align: center;
+}
+
+.background .hobbies li,
+.background .dislikes li {
+  margin: 6px 0;
+  font-size: 14px;
+  color: azure;
+}
+/* === NAVIGATION BAR === */
+header {
+  background-color: #FFD700; /* dark gray/navy background */
+  padding: 1.5rem 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+/* === NAVBAR === */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  padding: 1.2rem 0;
+  position: relative;
+  z-index: 10;
+}
+
+.nav-links {
+  display: flex;
+  gap: 3rem;
+}
+
+.nav-link {
+  position: relative;
+  color: #f9fafc;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: black;
+}
+
+/* Active underline */
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -8px;
+  width: 50%;
+  height: 3px;
+  background-color: black;
+  border-radius: 2px;
+}
+
+/* === HAMBURGER === */
+.ham-menu {
+  height: 40px;
+  width: 40px;
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+   z-index: 2000;
+  display: none; /* hidden on desktop */
+}
+
+.ham-menu span {
+  height: 4px;
+  width: 100%;
+  background-color: black;
+  border-radius: 20px;
+  position: absolute;
+  left: 0;
+  transition: all 0.3s ease;
+}
+
+/* --- ACTIVE (X) STATE --- */
+/* positioning of lines */
+.ham-menu span:nth-child(1) { top: 8px; }
+.ham-menu span:nth-child(2) { top: 18px; }
+.ham-menu span:nth-child(3) { top: 28px; }
+
+/* "X" animation when active */
+.ham-menu.active span:nth-child(1) {
+  transform: rotate(45deg);
+  top: 18px;
+}
+.ham-menu.active span:nth-child(2) {
+  opacity: 0;
+}
+.ham-menu.active span:nth-child(3) {
+  transform: rotate(-45deg);
+  top: 18px;
+}
+
+/* === OFF-SCREEN MENU === */
+.off-screen-menu {
+  background-color: #FFD700;
+  height: 100vh;
+  width: 100%;
+  max-width: 350px;
+  position: fixed;
+  top: 0;
+  right: -350px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 2rem;
+  transition: right 0.3s ease;
+  z-index: 0;
+}
+
+.off-screen-menu.active {
+  right: 0;
+}
+
+.off-screen-menu ul {
+  list-style: none;
+  padding: 0;
+}
+
+.off-screen-menu li {
+  margin: 1rem 0;
+}
+
+.off-screen-menu a {
+  color: #f9fafc;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.off-screen-menu a:hover {
+  color: black;
+}
+
+/* === CONTACT SECTION === */
+.contact-section {
+  align-items: center; /* centers items horizontally */
+  justify-content: center; /* centers vertically if you want full-page */
+  padding: 3rem 1rem;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  color: #FFD700; /* deep gray */
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+form {
+  background: black;
+  color: white;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 500px;
+  margin: 2rem auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem; /* space between label and input */
+  font-weight: 600;
+  color:#FFD700; 
+}
+
+input, textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 0.75rem 1.5rem;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #555;
+}
+
+.error {
+  color: red;
+  font-size: 0.875rem;
+}
+
+.success {
+  color: green;
+  margin-top: 1rem;
+}
+
+/* === ABOUT PAGE === */
+/* Main title stays centered */
+.about-section{
+  padding: 10px;
+}
+.about-section .title {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #FFD700;
+  margin-bottom: 3rem;
+}
+
+/* Each section looks like a floating card */
+.about-content {
+  background: black;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Slight hover lift for interactivity */
+.about-content:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Section headings */
+.about-content h2 {
+  font-size: 1.4rem;
+  color: #FFD700;
+  margin-bottom: 1rem;
+  border-left: 4px solid #FFD700;
+  padding-left: 0.75rem;
+}
+
+/* Paragraph and list styling */
+.about-content p,
+.about-content ul {
+  color: white;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.about-content ul {
+  list-style: disc inside;
+  margin-top: 0.5rem;
+}
+
+.about-content li {
+  margin-bottom: 0.5rem;
+}
+
+.site-footer {
+  width: 100%;
+  margin-top: auto;
+  border-top: 2px solid #e5e7eb; /* subtle separator */
+  background: #FFD700;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #fff;
+  padding: 1rem 0;
+}
+
+/* === MOBILE STYLES === */
+@media (max-width: 768px) {
+  .ham-menu {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none; /* hide normal links on mobile */
+  }
+
+  .contact-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* centers horizontally */
+    justify-content: center;
+    text-align: center;
+  }
+
+  form {
+    width: 90%;
+    max-width: 400px;
+    margin: 0 auto; /* keeps it centered */
+    padding: 1.5rem;
+  }
+
+  input, textarea {
+    width: 100%; /* ensures they don’t shrink */
+    box-sizing: border-box; /* includes padding in width */
+  }
+
+  textarea {
+    resize: none; /* optional: prevent dragging corner on small screen */
+  }
+
+  /* NAVIGATION */
+  nav {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .nav-link {
+    font-size: 1rem;
+  }
+
+  /* TITLE */
+  .title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  label {
+    font-size: 0.9rem;
+  }
+
+
+  button {
+    width: 100%;
+    padding: 0.8rem;
+    font-size: 1rem;
+  }
+
+  /* ABOUT PAGE CARDS */
+  .about-section {
+    padding: 1rem;
+  }
+
+  .about-content {
+    padding: 1.5rem;
+  }
+
+  .about-content h2 {
+    font-size: 1.2rem;
+  }
+
+  /* FOOTER */
+  .site-footer {
+    padding: 0.8rem 0;
+    font-size: 0.85rem;
+  }
+
+  /* index page */
+  
+  .background article {
+    flex-direction: column;
+    width: 100%;            
+    max-width: 100%;        
+    height: auto;
+    margin: 0;             
+    border-radius: 0; 
+  }
+
+  .background .box1,
+  .background .box2 {
+    width: 100%;
+    height: auto;
+  }
+
+  .background .box1 {
+    display: flex;
+    justify-content: center;  
+    align-items: center;     
+    background: transparent;
+    padding: 20px 0;
+    width: 100%;
+  }
+
+  .background .box1 img {
+   width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 3px solid #FFD700;
+    display: block;
+    margin: 0 auto;  
+  }
+
+  .background .box2 {
+    padding: 0;
+    text-align: center;
+  }
+
+  .background .box2 h2 {
+    font-size: 20px;
+    margin-top: 10px;
+    word-wrap: break-word;
+  }
+
+  .background .box2 p {
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .background .social {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .background .social i {
+    font-size: 20px;
+  }
+
+  .background .hobbies,
+  .background .dislikes {
+    margin: 10px 0;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .background .hobbies li,
+  .background .dislikes li {
+    font-size: 14px;
+  }
+}

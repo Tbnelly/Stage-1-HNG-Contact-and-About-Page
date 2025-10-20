@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oluwatobiloba Bamidele-Nelly | Profile Card</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <!-- Off-screen (slide-in) menu -->
+      <div class="off-screen-menu">
+        <ul>
+          <li>
+            <a
+              href="index.html"
+              class="nav-link"
+              data-testid="test-link-profile"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="contact.html"
+              class="nav-link"
+              data-testid="test-link-contact"
+              >Contact</a
+            >
+          </li>
+          <li>
+            <a href="about.html" class="nav-link" data-testid="test-link-about"
+              >About Me</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <!-- Navbar -->
+      <nav data-testid="test-nav">
+        <!-- Hamburger Icon -->
+        <div class="ham-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <!-- Normal Nav Links (for desktop) -->
+        <div class="nav-links">
+          <a
+            href="index.html"
+            class="nav-link"
+            data-testid="test-link-profile"
+            >Home</a
+          >
+          <a href="contact.html" class="nav-link" data-testid="test-link-contact"
+            >Contact</a
+          >
+          <a href="about.html" class="nav-link" data-testid="test-link-about"
+            >About Me</a
+          >
+        </div>
+      </nav>
+    </header>
+    <section class="background">
+      <article data-testid="test-profile-card" class="container">
+        <div class="box1">
+          <figure>
+            <img
+              src="./images/My Picture.jpg"
+              alt="User Avatar"
+              data-testid="test-user-avatar"
+            />
+          </figure>
+        </div>
+
+        <div class="box2">
+          <div>
+            <h2 data-testid="test-user-name">Oluwatobiloba Bamidele-Nelly</h2>
+          </div>
+
+          <p data-testid="test-user-bio">
+            I'm a passionate front-end developer focused on creating clean,
+            responsive, and accessible user experiences on the web.
+          </p>
+
+          <p class="time-container">
+            <span class="time-label">Current Time (ms):</span>
+            <span data-testid="test-user-time" id="current-time"></span>
+          </p>
+
+          <ul data-testid="test-user-social-links" class="social">
+            <li>
+              <a
+                href="https://www.snapchat.com/add/badboy_nelly?share_id=LCP8QKreBac&locale=en-CA"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="test-user-social-twitter"
+              >
+                <i class="fab fa-snapchat"></i><br />
+                Snapchat
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/tobiloba-bamidele-nelly-92ba421aa?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="test-user-social-linkedin"
+              >
+                <i class="fab fa-linkedin"></i><br />
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/Tbnelly"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="test-user-social-github"
+              >
+                <i class="fab fa-github"></i><br />
+                GitHub
+              </a>
+            </li>
+          </ul>
+
+          <section data-testid="test-user-hobbies" class="hobbies">
+            <h3>Hobbies</h3>
+            <ul>
+              <li>Playing Games</li>
+              <li>Reading Self-growth Books</li>
+            </ul>
+          </section>
+          <section data-testid="test-user-dislikes" class="dislikes">
+            <h3>Dislikes</h3>
+            <ul>
+              <li>Conflicts</li>
+              <li>Poor internet</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      <p>&copy; 2025 Oluwatobiloba Bamidele-Nelly. All rights reserved.</p>
+    </footer>
+
+
+    <script src="script.js"></script>
+  </body>
+</html>
